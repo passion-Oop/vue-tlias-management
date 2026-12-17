@@ -1,3 +1,93 @@
 * {
-  margin: 0px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --el-color-primary: #3d7bff;
+  --el-color-primary-light-3: #6ea9ff;
+  --el-color-primary-light-5: #a9c8ff;
+  --el-color-primary-light-7: #d5e3ff;
+  --el-color-primary-light-8: #e5eeff;
+  --el-color-primary-light-9: #f0f5ff;
+  --el-color-primary-dark-2: #2f63d6;
+  --brand-text: #1b2740;
+  --brand-sub: #606266;
+  --brand-border: #eef1f7;
+  --brand-bg: #f4f6fb;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial,
+    sans-serif;
+  color: var(--brand-text);
+  background: var(--brand-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 卡片：统一圆角与描边，弱化阴影 */
+.el-card {
+  border-radius: 12px;
+  border-color: var(--brand-border);
+}
+
+.el-card__header {
+  padding: 16px 20px;
+  border-bottom-color: #f2f4f9;
+}
+
+.el-card__body {
+  padding: 20px;
+}
+
+/* 表格：浅色表头 + 更轻的边框 */
+.el-table {
+  --el-table-border-color: var(--brand-border);
+  --el-table-header-bg-color: #f8faff;
+}
+
+.el-table th.el-table__cell {
+  background: #f8faff;
+  color: #4b5563;
+  font-weight: 600;
+}
+
+.el-button {
+  border-radius: 8px;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: 8px;
+}
+
+.el-tag {
+  border-radius: 6px;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4dbe8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bfc9da;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
 }

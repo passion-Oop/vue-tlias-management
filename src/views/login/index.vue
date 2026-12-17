@@ -28,65 +28,148 @@ const clear = () => {
 </script>
 
 <template>
-  <div id="container">
-    <div class="login-form">
-      <el-form label-width="80px">
-        <p class="title">Tlias智能学习辅助系统</p>
-        <el-form-item label="用户名" prop="username">
+  <div class="login-page">
+    <div class="login-card">
+      <div class="brand">
+        <span class="logo">T</span>
+        <div>
+          <p class="title">Tlias智能学习辅助系统</p>
+          <p class="subtitle">实训报告智能批改与学情分析</p>
+        </div>
+      </div>
+
+      <el-form @submit.prevent>
+        <el-form-item>
           <el-input
             v-model="loginForm.username"
+            size="large"
             placeholder="请输入用户名"
-          ></el-input>
-        </el-form-item>
-
-        <el-form-item label="密码" prop="password">
-          <el-input
-            type="password"
-            v-model="loginForm.password"
-            placeholder="请输入密码"
-          ></el-input>
+            @keyup.enter="login"
+          >
+            <template #prefix>
+              <el-icon><User /></el-icon>
+            </template>
+          </el-input>
         </el-form-item>
 
         <el-form-item>
-          <el-button class="button" type="primary" @click="login">
+          <el-input
+            v-model="loginForm.password"
+            type="password"
+            size="large"
+            placeholder="请输入密码"
+            show-password
+            @keyup.enter="login"
+          >
+            <template #prefix>
+              <el-icon><Lock /></el-icon>
+            </template>
+          </el-input>
+        </el-form-item>
+
+        <div class="actions">
+          <el-button class="submit" type="primary" size="large" @click="login">
             登 录
           </el-button>
-          <el-button class="button" type="info" @click="clear">重 置</el-button>
-        </el-form-item>
+          <el-button link @click="clear">重置</el-button>
+        </div>
       </el-form>
     </div>
   </div>
 </template>
 
 <style scoped>
-#container {
-  padding: 10%;
-  height: 410px;
-  background-image: url("../../assets/bg1.jpg");
-  background-repeat: no-repeat;
-  background-size: cover;
+.login-page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 45%, #e9f1ff 100%);
 }
 
-.login-form {
-  max-width: 400px;
-  padding: 30px;
-  margin: 0 auto;
-  border: 1px solid #e0e0e0;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-  background-color: white;
+.login-page::before,
+.login-page::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.6;
+}
+
+.login-page::before {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -80px;
+  background: #cfe0ff;
+}
+
+.login-page::after {
+  width: 360px;
+  height: 360px;
+  bottom: -140px;
+  left: -60px;
+  background: #d9f0ff;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 400px;
+  padding: 36px 34px 28px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #eef1f7;
+  box-shadow: 0 18px 50px rgba(40, 80, 160, 0.12);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6ea9ff, #3d7bff);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .title {
-  font-size: 30px;
-  font-family: "楷体";
-  text-align: center;
-  margin-bottom: 30px;
-  font-weight: bold;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1b2740;
+  line-height: 1.3;
 }
 
-.button {
-  margin-top: 30px;
-  width: 120px;
+.subtitle {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #909399;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.submit {
+  flex: 1;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
 }
 </style>

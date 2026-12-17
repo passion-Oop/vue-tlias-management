@@ -82,8 +82,9 @@ const search = async () => {
     pageSize.value
   );
   if (result.code) {
-    clazzList.value = result.data.rows;
-    total.value = result.data.total;
+    // 后端 /clazzs 目前是空实现，data 可能为 null
+    clazzList.value = (result.data && result.data.rows) || [];
+    total.value = (result.data && result.data.total) || 0;
   }
 };
 

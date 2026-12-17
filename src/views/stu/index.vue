@@ -310,7 +310,7 @@ const violation = (id) => {
   </div>
   <div class="container">
     <el-button type="primary" @click="addStu">新增学员</el-button>
-    <el-button type="danger" @click="deleteByIds">批量删除</el-button>
+    <el-button type="danger" disabled title="后端暂未提供学员删除接口，功能待后端补齐">批量删除</el-button>
   </div>
   <el-dialog v-model="dialogVisible" :title="dialogTitle" width="600">
     <el-form
@@ -522,7 +522,8 @@ const violation = (id) => {
           <el-button
             size="small"
             type="danger"
-            @click="deleteById(scope.row.id)"
+            disabled
+            title="后端暂未提供学员删除接口，功能待后端补齐"
             plain
           >
             <el-icon><Close /></el-icon>删除
