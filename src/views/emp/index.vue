@@ -139,9 +139,9 @@ const clear = () => {
 };
 const token = ref("");
 const getToken = () => {
-  const loginInfo = JSON.parse(localStorage.getItem("loginInfo"));
-  if (loginInfo) {
-    token.value = loginInfo.token;
+  const loginUser = JSON.parse(localStorage.getItem("loginUser"));
+  if (loginUser) {
+    token.value = loginUser.token;
   }
 };
 
@@ -161,7 +161,11 @@ const handleCurrentChange = () => {
 };
 
 const handleAvatarSuccess = (response) => {
-  employee.value.image = response.data;
+  if (response.code) {
+    employee.value.image = response.data;
+  } else {
+    ElMessage.error(response.msg || "上传失败");
+  }
 };
 const addExprItem = () => {
   employee.value.exprList.push({

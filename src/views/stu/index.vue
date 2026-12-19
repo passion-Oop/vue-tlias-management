@@ -5,7 +5,6 @@ import {
   queryPageApi,
   queryInfoApi,
   updateApi,
-  deleteApi,
   violationApi,
 } from "../../api/stu";
 import { queryAllApi as queryAllClazzApi } from "../../api/clazz";
@@ -181,62 +180,10 @@ const edit = async (id) => {
     student.value = result.data;
   }
 };
-
-const deleteById = (id) => {
-  ElMessageBox.confirm("您确认删除该学员吗", "提示", {
-    confirmButtonText: "确认",
-    cancelButtonText: "取消",
-    type: "warning",
-  })
-    .then(async () => {
-      const result = await deleteApi(id);
-      if (result.code) {
-        await search();
-        ElMessage.success("删除成功");
-      } else {
-        ElMessage.error(result.msg);
-      }
-    })
-    .catch(() => {
-      ElMessage({
-        type: "info",
-        message: "取消",
-      });
-    });
-};
-
 const selectedStus = ref([]);
 const handleSelectionChange = (val) => {
   selectedStus.value = val.map((stu) => stu.id);
 };
-
-const deleteByIds = () => {
-  ElMessageBox.confirm("您确认删除这些学员吗", "提示", {
-    confirmButtonText: "确认",
-    cancelButtonText: "取消",
-    type: "warning",
-  })
-    .then(async () => {
-      if (selectedStus.value.length === 0) {
-        ElMessage.error("请选择要删除的学员");
-        return;
-      }
-      const result = await deleteApi(selectedStus.value);
-      if (result.code) {
-        await search();
-        ElMessage.success("删除成功");
-      } else {
-        ElMessage.error(result.msg);
-      }
-    })
-    .catch(() => {
-      ElMessage({
-        type: "info",
-        message: "取消",
-      });
-    });
-};
-
 //违纪处理
 const violation = (id) => {
   ElMessageBox.prompt("请输入违纪扣除的分数", "违纪处理", {
@@ -310,7 +257,13 @@ const violation = (id) => {
   </div>
   <div class="container">
     <el-button type="primary" @click="addStu">新增学员</el-button>
-    <el-button type="danger" disabled title="后端暂未提供学员删除接口，功能待后端补齐">批量删除</el-button>
+    <el-button
+      type="danger"
+      disabled
+      title="后端暂未提供学员删除接口，功能待后端补齐"
+    >
+      批量删除
+    </el-button>
   </div>
   <el-dialog v-model="dialogVisible" :title="dialogTitle" width="600">
     <el-form
